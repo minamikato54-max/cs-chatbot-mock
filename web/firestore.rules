@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// 画面（ブラウザ）からの直接の読み書きは、すべて拒否する。
+// 会話データはサーバー（Firebase Admin）経由でだけ読み書きする。
+// サーバー側の鍵（Admin）はこのルールの対象外。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
